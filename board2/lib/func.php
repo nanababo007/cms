@@ -1,5 +1,12 @@
 <?php
 $dbCon = null;
+function fnIsDBOpen(){
+	$isDBOpen = false;
+	#---
+	if($dbCon!=null){$isDBOpen = true;}#if
+	#---
+	return $isDBOpen;
+}
 function fnOpenDB(){
 	global $dbCon;
 	global $envVarMap;
@@ -217,6 +224,8 @@ function getArrayCount(&$array=null){
 	}#if
 }
 function alertBack($msg="",$isExit=true){
+	$msg = str_replace("\n","\\n",$msg);
+	#---
 	echo "
 		<html lang='ko'>
 		<head>
@@ -232,7 +241,26 @@ function alertBack($msg="",$isExit=true){
 	#---
 	if($isExit){fnExit();}#if
 }
+function alertOnly($msg="",$isExit=true){
+	$msg = str_replace("\n","\\n",$msg);
+	#---
+	echo "
+		<html lang='ko'>
+		<head>
+			<meta charset='utf-8'>
+			<title>멀티게시판</title>
+			<script>
+				alert('${msg}');
+			</script>
+		</head>
+		</html>
+	";
+	#---
+	if($isExit){fnExit();}#if
+}
 function alertGo($msg="",$url="",$isExit=true){
+	$msg = str_replace("\n","\\n",$msg);
+	#---
 	echo "
 		<html lang='ko'>
 		<head>
@@ -286,6 +314,7 @@ function getInjectString($valueString=""){
 	#$valueString = str_replace("'","''",$valueString);
 	$valueString = str_replace("<","&lt;",$valueString);
 	$valueString = str_replace(">","&gt;",$valueString);
+	$valueString = str_replace("\\","/",$valueString);
 	$valueString = str_replace("=","〓",$valueString);
 	$valueString = str_ireplace("onclick","ⓞⓝⓒⓛⓘⓒⓚ",$valueString);
 	$valueString = str_ireplace("ondblclick","ⓞⓝⓓⓑⓛⓒⓛⓘⓒⓚ",$valueString);

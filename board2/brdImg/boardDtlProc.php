@@ -17,6 +17,7 @@ $schContent = nvl(getPostValue("schContent"),"");
 $schReply = nvl(getPostValue("schReply"),"");
 $schSRegdate = nvl(getRequestValue("schSRegdate"),"");
 $schERegdate = nvl(getRequestValue("schERegdate"),"");
+$fileUploadErrorMesseage = "";
 #---
 debugString("actionString",$actionString);
 debugString("siteModeString",$siteModeString);
@@ -67,6 +68,7 @@ if($actionString=="write"){
 	$bdaSeq = nvl(fnDBGetStringValue($sql));
 	#---
 	uploadFilesOfThisPage($bdaSeq);
+	if($fileUploadErrorMesseage!=""){alertOnly($fileUploadErrorMesseage,false);}#if
 	#---
 	$moveUrlParam = "";
 	$moveUrlParam .= "?pageNumber=1";
@@ -108,6 +110,7 @@ if($actionString=="write"){
 	fnDBUpdate($sql);
 	#---
 	uploadFilesOfThisPage($bdaSeq);
+	if($fileUploadErrorMesseage!=""){alertOnly($fileUploadErrorMesseage,false);}#if
 	#---
 	$moveUrlParam = "";
 	$moveUrlParam .= "?pageNumber=".$pageNumber;
@@ -276,12 +279,14 @@ function uploadFilesOfThisPage($bdaSeq=""){
 }
 function uploadFileOfThisPage($fileFormName="",$saveFolderName=""){
 	global $envVarMap;
+	global $fileUploadErrorMesseage;
 	#---
 	$returnObject = null;
 	$fileUploadLibraryObject = null;
 	$executeFileUploadResultAllObject = null;
 	$executeFileUploadProcedureResultObject = null;
 	$executeFileUploadResultObject = null;
+	$errorMessageTemplateString = "";
 	#---
 	$thumbnailImageFileName = "";
 	$thumbnailImageFilePath = "";
@@ -342,6 +347,23 @@ function uploadFileOfThisPage($fileFormName="",$saveFolderName=""){
 		$returnObject["fileWebPathString"] = $fileWebPathString;
 		$returnObject["thumbnailPathString"] = $thumbnailPathString;
 		$returnObject["thumbnailWebPathString"] = $thumbnailWebPathString;
+	}else if($executeFileUploadProcedureResultObject->getErrorCode()!="no_file"){
+		if(isset($executeFileUploadResultObject['fileUploadItemName'])){
+			$errorMessageTemplateString = "{{errorCode}} : {{errorMessage}} ({{fileName}})";
+		}else{
+			$errorMessageTemplateString = "{{errorCode}} : {{errorMessage}}";
+		}#if
+		$errorMessageTemplateString = str_replace("{{errorCode}}", $executeFileUploadProcedureResultObject->getErrorCode(), $errorMessageTemplateString);
+		$errorMessageTemplateString = str_replace("{{errorMessage}}", $executeFileUploadProcedureResultObject->getResultMessage(), $errorMessageTemplateString);
+		if(isset($executeFileUploadResultObject['fileUploadItemName'])){
+			$errorMessageTemplateString = str_replace("{{fileName}}", $executeFileUploadResultObject['fileUploadItemName'], $errorMessageTemplateString);
+		}#if
+		#---
+		if($fileUploadErrorMesseage==""){
+			$fileUploadErrorMesseage = $errorMessageTemplateString;
+		}else{
+			$fileUploadErrorMesseage .= "\n".$errorMessageTemplateString;
+		}#if
 	}#if
 	#---
 	debugArray("* 파일 업로드 결과 정보",$executeFileUploadResultObject);

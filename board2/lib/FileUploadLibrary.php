@@ -14,6 +14,15 @@ echo "<br /><br />* 파일 업로드 결과 정보<br /><br />";
 print_r($executeFileUploadResultObject);
 releasePageObjects();
 #$fileUploadLibraryObject = null; //releasePageObjects(); 메서드 내에 코드 위치.
+#---
+$executeFileUploadProcedureResultObject['fileUploadItemFile'] : 파일정보 배열
+$executeFileUploadProcedureResultObject['fileUploadItemName'] : 파일명 문자열
+$executeFileUploadProcedureResultObject['fileUploadItemType']
+$executeFileUploadProcedureResultObject['fileUploadItemSize']
+$executeFileUploadProcedureResultObject['fileUploadItemTmpName']
+$executeFileUploadProcedureResultObject['fileUploadItemError']
+$executeFileUploadProcedureResultObject['fileUploadItemSaveName']
+$executeFileUploadProcedureResultObject['fileUploadItemSaveWebPath']
 */
 class FileUploadLibraryClass
 {

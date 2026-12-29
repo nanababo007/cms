@@ -1,5 +1,6 @@
 <?php
 	if(!session_id()) {session_start();}#if
+	include $_SERVER['DOCUMENT_ROOT']."/board2/lib/constantDefine.php";
 	include $_SERVER['DOCUMENT_ROOT']."/board2/lib/var.php";
 	include $envVarMap["appPath"]."/lib/func.php";
 	include $envVarMap["appPath"]."/lib/dateLibrary.php";
